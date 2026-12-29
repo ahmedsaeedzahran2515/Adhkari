@@ -2,6 +2,10 @@
 // is coming and has no download link. See docs/RELEASE.md.
 const STORE_URL = '';
 
+// The file of the trial version next to this page. It is offered only while
+// there is no store address. The file itself lives on the gh-pages branch.
+const TRIAL_URL = 'Adhkari.apk';
+
 // The code of a wird sent by a friend comes after "#w=", so it never reaches a
 // server. Nothing but these characters is accepted.
 const WIRD = /^#w=([A-Za-z0-9_-]{1,6000})$/;
@@ -12,6 +16,8 @@ const english = {
   promise: 'A calm place for your adhkar, with no ads, and it works offline.',
   soon: 'Coming soon to Google Play',
   get: 'Get it on Google Play',
+  trial: 'Download the trial version',
+  trialNote: 'For Android, about 70 MB. A trial version: a qualified reviewer has not checked its texts yet. After the download open the file, and allow the installation if Android asks.',
   featuresTitle: 'What is in it',
   f1: 'Morning, evening, sleep, waking and after-prayer adhkar, each with its source.',
   f2: 'Prayer times and the qibla, worked out on your phone.',
@@ -44,6 +50,8 @@ const all = (selector) => document.querySelectorAll(selector);
 // The Arabic words are those of the page itself.
 const arabic = {
   get: 'نزّله من Google Play',
+  trial: 'نزّل النسخة التجريبية',
+  trialNote: 'لموبايلات أندرويد، حوالي 70 ميجا. نسخة تجريبية: لسه مفيش مراجع مؤهل راجع نصوصها. بعد التنزيل افتح الملف، ولو أندرويد طلب اسمح بالتثبيت.',
   copied: 'اتنسخ',
   copyFailed: 'حدّد الكود اللي تحت وانسخه.',
 };
@@ -58,11 +66,18 @@ const t = (key) => (language === 'ar' ? arabic : english)[key];
 
 function showDownload() {
   for (const box of all('.download')) {
-    const button = document.createElement(STORE_URL ? 'a' : 'span');
-    button.className = STORE_URL ? 'button' : 'button soon';
-    if (STORE_URL) button.href = STORE_URL;
-    button.textContent = t(STORE_URL ? 'get' : 'soon');
+    const address = STORE_URL || TRIAL_URL;
+    const button = document.createElement(address ? 'a' : 'span');
+    button.className = address ? 'button' : 'button soon';
+    if (address) button.href = address;
+    button.textContent = t(STORE_URL ? 'get' : TRIAL_URL ? 'trial' : 'soon');
     box.replaceChildren(button);
+    if (STORE_URL || !TRIAL_URL) continue;
+    button.download = TRIAL_URL;
+    const note = document.createElement('p');
+    note.className = 'trial-note';
+    note.textContent = t('trialNote');
+    box.append(note);
   }
 }
 
