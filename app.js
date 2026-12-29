@@ -208,7 +208,9 @@ $('#language').addEventListener('click', () => {
 
 // Sends the address of the page, without the wird that may come after it.
 $('#share').addEventListener('click', async () => {
-  const url = location.origin + location.pathname;
+  // WhatsApp keeps the preview of an address for days, so each version has
+  // an address of its own. It is the same page.
+  const url = `${location.origin}${location.pathname}?v=${VERSION}`;
   $('#shared').textContent = '';
   if (navigator.share) {
     try {
