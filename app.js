@@ -6,30 +6,69 @@ const STORE_URL = '';
 // there is no store address. The file itself lives on the gh-pages branch.
 const TRIAL_URL = 'Adhkari.apk';
 
+// The version of that file, shown beside the button. store/render_site.js copies
+// it here from pubspec.yaml, so that it is changed in one place.
+const VERSION = '1.8.0';
+
 // The code of a wird sent by a friend comes after "#w=", so it never reaches a
 // server. Nothing but these characters is accepted.
 const WIRD = /^#w=([A-Za-z0-9_-]{1,6000})$/;
 
 const english = {
   skip: 'Skip to the content',
-  name: 'Adhkari',
+  appName: 'Adhkari',
+  name: 'Adhkari app',
   promise: 'A calm place for your adhkar, with no ads, and it works offline.',
   soon: 'Coming soon to Google Play',
   get: 'Get it on Google Play',
   trial: 'Download now',
-  trialNote: 'For Android, about 70 MB. A trial version: a qualified reviewer has not checked its texts yet. After the download open the file, and allow the installation if Android asks.',
+  trialNote: 'A trial version: a qualified reviewer has not checked its texts yet.',
+  version: 'Version',
+  latest: 'always the latest',
+  device: 'Android, about 70 MB',
+  installTitle: 'How to install it',
+  s1t: 'Download the file',
+  s1: 'Press “Download now” on your Android phone.',
+  s2t: 'Open it',
+  s2: 'From the download notification, or from the Downloads folder.',
+  s3t: 'Install it',
+  s3: 'If Android asks, allow your browser to install it, then press “Install”.',
   featuresTitle: 'What is in it',
+  f1t: 'Adhkar with their sources',
   f1: 'Morning, evening, sleep, waking and after-prayer adhkar, each with its source.',
-  f2: 'Prayer times and the qibla, worked out on your phone.',
-  f3: 'Reminders if you want them, and a wird that you put together.',
-  f4: 'A tasbih counter, help with memorizing and a large-text mode for older people.',
-  f5: 'Send a dhikr as a picture or as text to someone you love.',
+  f2t: 'A picture ready to share',
+  f2: 'Choose a look and send a dhikr to someone you love, as a picture or as text.',
+  f3t: 'Your own wird',
+  f3: 'Put your wird together, and send it to your family to open on their phones.',
+  f4t: 'Prayer and qibla',
+  f4: 'Prayer times and the qibla, worked out on your phone.',
+  f5t: 'Reminders if you want them',
+  f5: 'Reminders for adhkar and prayers; turn on only what you like.',
+  f6t: 'Easy for every age',
+  f6: 'A tasbih counter, help with memorizing and a large-text mode for older people.',
   picturesTitle: 'Inside the app',
   altHome: 'The home screen',
   altSession: 'Reading a dhikr with a counter',
   altLibrary: 'The library of adhkar',
   altPrayer: 'Prayer times',
+  capHome: 'Home',
+  capSession: 'Reading',
+  capLibrary: 'Library',
+  capPrayer: 'Prayer times',
+  privacyTitle: 'Your privacy',
   privacy: 'The app does not even ask for internet access: no account, no tracking, and your data stays on your phone.',
+  sendTitle: 'Do you like the app?',
+  sendBody: 'Send this page to someone you love, to download it from here.',
+  send: 'Send the app to someone',
+  linkCopied: 'The link is copied',
+  linkFailed: 'Copy this link:',
+  shareText: 'Adhkari app: a calm place for your adhkar, with no ads, and it works offline.',
+  tilawaKicker: 'Our other program',
+  tilawaTitle: 'Quran reading and memorizing',
+  tilawaBody: 'Reading in large text, listening, memorizing and reciting, and tajweed lessons.',
+  tilawaOpen: 'Open the recitation program',
+  tilawaNote: 'It opens in a new tab and needs the internet.',
+  altTilawa: 'The home screen of the recitation program',
   footer: 'This page has no cookies and no tracking.',
   fontLicense: 'Font license',
   wirdTitle: 'Someone sent you a wird',
@@ -51,9 +90,16 @@ const all = (selector) => document.querySelectorAll(selector);
 const arabic = {
   get: 'نزّله من Google Play',
   trial: 'تحميل الآن',
-  trialNote: 'لموبايلات أندرويد، حوالي 70 ميجا. نسخة تجريبية: لسه مفيش مراجع مؤهل راجع نصوصها. بعد التنزيل افتح الملف، ولو أندرويد طلب اسمح بالتثبيت.',
+  soon: 'قريبًا على Google Play',
+  trialNote: 'نسخة تجريبية: لسه مفيش مراجع مؤهل راجع نصوصها.',
+  version: 'الإصدار',
+  latest: 'دايمًا أحدث نسخة',
+  device: 'أندرويد، حوالي 70 ميجا',
   copied: 'اتنسخ',
   copyFailed: 'حدّد الكود اللي تحت وانسخه.',
+  linkCopied: 'اللينك اتنسخ',
+  linkFailed: 'انسخ اللينك ده:',
+  shareText: 'تطبيق أذكاري: مكان هادي لأذكارك، من غير إعلانات، وشغّال من غير نت.',
 };
 for (const el of all('[data-t]')) arabic[el.dataset.t] = el.textContent;
 for (const el of all('[data-t-alt]')) arabic[el.dataset.tAlt] = el.alt;
@@ -64,30 +110,50 @@ for (const el of all('[data-t-label]')) {
 let language = 'ar';
 const t = (key) => (language === 'ar' ? arabic : english)[key];
 
+// An element with a class and, when given, its text.
+function make(tag, className, text) {
+  const el = document.createElement(tag);
+  el.className = className;
+  if (text) el.textContent = text;
+  return el;
+}
+
+// One of the drawings at the top of the page.
+function icon(name) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'i');
+  svg.setAttribute('aria-hidden', 'true');
+  const use = document.createElementNS(ns, 'use');
+  use.setAttribute('href', `#i-${name}`);
+  svg.append(use);
+  return svg;
+}
+
 function showDownload() {
   for (const box of all('.download')) {
-    const address = STORE_URL || TRIAL_URL;
-    const button = document.createElement(address ? 'a' : 'span');
-    button.className = address ? 'button' : 'button soon';
-    if (address) button.href = address;
-    button.textContent = t(STORE_URL ? 'get' : TRIAL_URL ? 'trial' : 'soon');
-    box.replaceChildren(button);
-    if (STORE_URL || !TRIAL_URL) continue;
-    button.download = TRIAL_URL;
-    button.classList.add('big');
-    // An arrow into a tray, drawn here so that nothing else is loaded.
-    const ns = 'http://www.w3.org/2000/svg';
-    const icon = document.createElementNS(ns, 'svg');
-    icon.setAttribute('viewBox', '0 0 24 24');
-    icon.setAttribute('aria-hidden', 'true');
-    const path = document.createElementNS(ns, 'path');
-    path.setAttribute('d', 'M12 3v12M7 10.5l5 5 5-5M4 16v4h16v-4');
-    icon.append(path);
-    button.prepend(icon);
-    const note = document.createElement('p');
-    note.className = 'trial-note';
-    note.textContent = t('trialNote');
-    box.append(note);
+    if (!STORE_URL && !TRIAL_URL) {
+      box.replaceChildren(make('span', 'button soon', t('soon')));
+      continue;
+    }
+    const button = make('a', 'button big');
+    button.append(make('span', '', t(STORE_URL ? 'get' : 'trial')));
+    if (STORE_URL) {
+      button.href = STORE_URL;
+      box.replaceChildren(button);
+      continue;
+    }
+    // The version in the address keeps a browser from giving an older file.
+    button.href = `${TRIAL_URL}?v=${VERSION}`;
+    button.download = TRIAL_URL.replace('.apk', `-${VERSION}.apk`);
+    button.prepend(icon('download'));
+    const meta = make('p', 'meta');
+    const number = make('bdi', '', VERSION);
+    number.dir = 'ltr';
+    const version = make('span', '', `${t('version')} `);
+    version.append(number);
+    meta.append(version, make('span', '', t('latest')), make('span', '', t('device')));
+    box.replaceChildren(button, meta, make('p', 'trial-note', t('trialNote')));
   }
 }
 
@@ -136,7 +202,29 @@ $('#language').addEventListener('click', () => {
   for (const el of all('[data-t-label]')) el.setAttribute('aria-label', t(el.dataset.tLabel));
   document.title = t('name');
   $('#copied').textContent = '';
+  $('#shared').textContent = '';
   showDownload();
+});
+
+// Sends the address of the page, without the wird that may come after it.
+$('#share').addEventListener('click', async () => {
+  const url = location.origin + location.pathname;
+  $('#shared').textContent = '';
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: t('name'), text: t('shareText'), url });
+      return;
+    } catch (error) {
+      // The person closed the sheet.
+      if (error.name === 'AbortError') return;
+    }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    $('#shared').textContent = t('linkCopied');
+  } catch {
+    $('#shared').textContent = `${t('linkFailed')} ${url}`;
+  }
 });
 
 addEventListener('hashchange', showWird);
