@@ -98,6 +98,8 @@ button { font: inherit; cursor: pointer; }
 .button.secondary { background: none; color: var(--gold); }
 /* Not a link and not a button: there is nothing to press yet. */
 .button.soon { background: none; border-style: dashed; color: var(--gold); }
+.button.big { min-height: 4.5rem; gap: .75rem; font-size: 1.5rem; border-radius: 1.25rem; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); }
+.button.big svg { width: 1.75rem; height: 1.75rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .trial-note { margin: .75rem auto 0; max-width: 22rem; color: var(--secondary); font-size: .9375rem; text-align: center; text-wrap: balance; }
 
 .hero { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }

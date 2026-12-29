@@ -16,7 +16,7 @@ const english = {
   promise: 'A calm place for your adhkar, with no ads, and it works offline.',
   soon: 'Coming soon to Google Play',
   get: 'Get it on Google Play',
-  trial: 'Download the trial version',
+  trial: 'Download now',
   trialNote: 'For Android, about 70 MB. A trial version: a qualified reviewer has not checked its texts yet. After the download open the file, and allow the installation if Android asks.',
   featuresTitle: 'What is in it',
   f1: 'Morning, evening, sleep, waking and after-prayer adhkar, each with its source.',
@@ -50,7 +50,7 @@ const all = (selector) => document.querySelectorAll(selector);
 // The Arabic words are those of the page itself.
 const arabic = {
   get: 'نزّله من Google Play',
-  trial: 'نزّل النسخة التجريبية',
+  trial: 'تحميل الآن',
   trialNote: 'لموبايلات أندرويد، حوالي 70 ميجا. نسخة تجريبية: لسه مفيش مراجع مؤهل راجع نصوصها. بعد التنزيل افتح الملف، ولو أندرويد طلب اسمح بالتثبيت.',
   copied: 'اتنسخ',
   copyFailed: 'حدّد الكود اللي تحت وانسخه.',
@@ -74,6 +74,16 @@ function showDownload() {
     box.replaceChildren(button);
     if (STORE_URL || !TRIAL_URL) continue;
     button.download = TRIAL_URL;
+    button.classList.add('big');
+    // An arrow into a tray, drawn here so that nothing else is loaded.
+    const ns = 'http://www.w3.org/2000/svg';
+    const icon = document.createElementNS(ns, 'svg');
+    icon.setAttribute('viewBox', '0 0 24 24');
+    icon.setAttribute('aria-hidden', 'true');
+    const path = document.createElementNS(ns, 'path');
+    path.setAttribute('d', 'M12 3v12M7 10.5l5 5 5-5M4 16v4h16v-4');
+    icon.append(path);
+    button.prepend(icon);
     const note = document.createElement('p');
     note.className = 'trial-note';
     note.textContent = t('trialNote');
