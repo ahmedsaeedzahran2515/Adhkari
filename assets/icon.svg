@@ -1,22 +1,29 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
-  <!-- Coordinates are those of the 108 dp adaptive icon, so the path data is the same as in
-       android/app/src/main/res/drawable/ic_launcher_foreground.xml.
-       The star is two squares (circumradius 29, line 2.72, gap 1) that pass over and under each other.
-       Inside is the signature of lib/app/horizon_arc.dart: an arc on a horizon with a disc of light. -->
+  <!-- An open book with five rays. Coordinates are those of the 108 dp adaptive icon, so the path
+       data is the same as in android/app/src/main/res/drawable/ic_launcher_foreground.xml and
+       lib/app/widgets/app_icon_badge.dart. Change them together. -->
   <defs>
-    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="54" y1="18" x2="54" y2="90">
-      <stop offset="0" stop-color="#202832"/>
-      <stop offset="1" stop-color="#10151C"/>
+    <linearGradient id="paper" gradientUnits="userSpaceOnUse" x1="54" y1="18" x2="54" y2="90">
+      <stop offset="0" stop-color="#FFF8E6"/>
+      <stop offset="1" stop-color="#FDE6BD"/>
     </linearGradient>
-    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="54" y1="25" x2="54" y2="83">
-      <stop offset="0" stop-color="#E9C58D"/>
-      <stop offset="1" stop-color="#D5AD70"/>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="54" y1="48.27" x2="54" y2="75.47">
+      <stop offset="0" stop-color="#FFDC7C"/>
+      <stop offset="1" stop-color="#D9992C"/>
+    </linearGradient>
+    <linearGradient id="navy" gradientUnits="userSpaceOnUse" x1="54" y1="48.34" x2="54" y2="73.14">
+      <stop offset="0" stop-color="#04396A"/>
+      <stop offset="1" stop-color="#001A38"/>
+    </linearGradient>
+    <linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="54" y1="28.27" x2="54" y2="52.53">
+      <stop offset="0" stop-color="#E8AC3E"/>
+      <stop offset="1" stop-color="#B87818"/>
     </linearGradient>
   </defs>
-  <rect x="18" y="18" width="72" height="72" fill="url(#night)"/>
-  <path fill="url(#gold)" d="M74.51,50.77L74.51,74.51L63.91,74.51L66.63,71.79L71.79,71.79L71.79,48.05ZM57.23,74.51L33.49,74.51L33.49,63.91L36.21,66.63L36.21,71.79L59.95,71.79ZM33.49,57.23L33.49,33.49L44.09,33.49L41.37,36.21L36.21,36.21L36.21,59.95ZM50.77,33.49L74.51,33.49L74.51,44.09L71.79,41.37L71.79,36.21L48.05,36.21Z"/>
-  <path fill="url(#gold)" d="M70.79,66.21L54,83L46.51,75.51L50.35,75.51L54,79.15L70.79,62.37ZM41.79,70.79L25,54L32.49,46.51L32.49,50.35L28.85,54L45.63,70.79ZM37.21,41.79L54,25L61.49,32.49L57.65,32.49L54,28.85L37.21,45.63ZM66.21,37.21L83,54L75.51,61.49L75.51,57.65L79.15,54L62.37,37.21Z"/>
-  <path fill="none" stroke="url(#gold)" stroke-width="2" d="M41.2,60.4A12.8,12.8 0 0 1 59.27,48.73M65.67,55.13A12.8,12.8 0 0 1 66.8,60.4"/>
-  <path fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" d="M37.6,60.4H70.4"/>
-  <path fill="url(#gold)" d="M59.65,51.35a3.4,3.4 0 1 0 6.8,0a3.4,3.4 0 1 0 -6.8,0Z"/>
+  <rect x="18" y="18" width="72" height="72" fill="url(#paper)"/>
+  <path fill="url(#gold)" d="M32.45,49.89L31.14,50.74L25.02,68.8C34.78,66.4 45.63,66.79 54,75.47C62.37,66.79 73.22,66.4 82.98,68.8L76.86,50.74L75.55,49.89L54,62.91Z"/>
+  <path fill="url(#navy)" d="M32.61,49.89L31.37,50.82L26.33,67.1C35.55,64.08 46.41,64.46 54,73.14C61.59,64.46 72.44,64.08 81.67,67.1L76.63,50.82L75.39,49.89L54,62.91Z"/>
+  <path fill="url(#gold)" d="M34.16,48.34L33,49.04L29.05,63.61C37.88,60.59 47.18,61.75 54,70.12C60.82,61.75 70.12,60.59 78.95,63.61L75,49.04L73.84,48.34C63.14,48.96 55.4,54.39 54,58.26C52.6,54.39 44.86,48.96 34.16,48.34Z"/>
+  <path fill="url(#navy)" d="M34.16,48.34L31.37,60.98C39.43,58.65 47.57,60.59 54,68.34C60.43,60.59 68.57,58.65 76.63,60.98L73.84,48.34C63.14,48.96 55.4,54.39 54,58.26C52.6,54.39 44.86,48.96 34.16,48.34Z"/>
+  <path fill="url(#ray)" d="M54,28.27C53.36,36.12 52.55,43.97 54,52.06C55.45,43.97 54.64,36.12 54,28.27ZM43.3,33.39C45.51,39.81 47.56,46.31 51.75,52.06C50.2,45.11 46.68,39.29 43.3,33.39ZM35.17,38.58C39.56,43.64 43.84,48.83 49.81,52.53C45.83,46.74 40.44,42.72 35.17,38.58ZM64.69,33.39C61.32,39.29 57.8,45.11 56.25,52.06C60.44,46.31 62.49,39.81 64.69,33.39ZM72.83,38.58C67.56,42.72 62.17,46.74 58.19,52.53C64.16,48.83 68.44,43.64 72.83,38.58Z"/>
 </svg>
