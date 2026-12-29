@@ -105,7 +105,9 @@ function showWird() {
   $('#open').hidden = !android;
   $('#android-only').hidden = android;
   // Only the checked characters go into the address, and nowhere as markup.
-  $('#open').href = `intent://wird/${code}#Intent;scheme=adhkari;package=app.adhkari.android;end`;
+  // The trial version is another package than the one of the store.
+  const app = STORE_URL ? 'app.adhkari.android' : 'app.adhkari.android.dev';
+  $('#open').href = `intent://wird/${code}#Intent;scheme=adhkari;package=${app};end`;
   $('#code').value = code;
 }
 
