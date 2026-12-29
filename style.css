@@ -1,0 +1,176 @@
+/* The colors are the tokens of the app (lib/app/tokens.dart). */
+@font-face {
+  font-family: "Plex";
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/IBMPlexSansArabic-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Plex";
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
+}
+
+:root {
+  --background: #F7F3EB;
+  --surface: #FFFDF8;
+  --gold: #7A5718;
+  --ornament: #B08436;
+  --text: #1B222B;
+  --secondary: #575D66;
+  --border: #E2D9C8;
+  --on-gold: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #10151C;
+    --surface: #171E27;
+    --gold: #D5AD70;
+    --ornament: #E9C58D;
+    --text: #F5F1E9;
+    --secondary: #A5A6AA;
+    --border: #303640;
+    --on-gold: #10151C;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font: 400 1.0625rem/1.8 "Plex", system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+
+header, main, footer {
+  width: min(100% - 2.5rem, 44rem);
+  margin-inline: auto;
+}
+header { display: flex; justify-content: flex-end; padding-top: 1rem; }
+main { display: flex; flex-direction: column; gap: 3rem; padding-block: 1rem 3rem; }
+footer {
+  border-top: 1px solid var(--border);
+  padding-block: 1.5rem 2rem;
+  text-align: center;
+  color: var(--secondary);
+  font-size: .9375rem;
+}
+
+h1 { font-size: 2.5rem; line-height: 1.5; font-weight: 600; }
+h2 { font-size: 1.375rem; line-height: 1.6; font-weight: 600; margin-bottom: 1rem; }
+a { color: var(--gold); }
+footer a { display: inline-block; padding: .75rem; }
+
+.skip { position: absolute; inset-inline-start: 1rem; top: -10rem; }
+.skip:focus { top: 1rem; background: var(--surface); padding: .75rem 1rem; z-index: 1; }
+:focus-visible { outline: 3px solid var(--ornament); outline-offset: 3px; }
+
+button { font: inherit; cursor: pointer; }
+#language {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  background: none;
+  color: var(--gold);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  padding: .5rem 1.5rem;
+  border: 1px solid var(--gold);
+  border-radius: 18px;
+  background: var(--gold);
+  color: var(--on-gold);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.button.secondary { background: none; color: var(--gold); }
+/* Not a link and not a button: there is nothing to press yet. */
+.button.soon { background: none; border-style: dashed; color: var(--gold); }
+
+.hero { display: flex; flex-direction: column; align-items: center; gap: .75rem; text-align: center; }
+.hero .download { width: 100%; margin-top: .75rem; }
+.icon { border-radius: 24px; border: 1px solid var(--ornament); }
+.promise { color: var(--secondary); font-size: 1.1875rem; max-width: 26rem; text-wrap: balance; }
+
+.rule { display: flex; align-items: center; gap: .75rem; width: 10rem; margin-top: 1.5rem; }
+.rule i { flex: 1; height: 1px; background: var(--ornament); opacity: .6; }
+.rule b { width: 7px; height: 7px; background: var(--ornament); transform: rotate(45deg); }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 1.25rem;
+}
+.wird { display: flex; flex-direction: column; gap: .75rem; text-align: center; border-color: var(--ornament); }
+.wird h2 { margin-bottom: 0; }
+.quiet { color: var(--secondary); font-size: .9375rem; }
+#copied:empty { display: none; }
+textarea {
+  width: 100%;
+  padding: .75rem;
+  font: .875rem/1.5 ui-monospace, monospace;
+  background: var(--background);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+ul { list-style: none; }
+.features {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding-inline: 1.25rem;
+}
+.features li { position: relative; padding-block: .875rem; padding-inline-start: 1.75rem; }
+.features li + li { border-top: 1px solid var(--border); }
+.features li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .25rem;
+  top: 1.55rem;
+  width: .5rem;
+  height: .5rem;
+  background: var(--ornament);
+  transform: rotate(45deg);
+}
+
+/* Side by side; on a phone they are swiped through. */
+.pictures {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 62%;
+  gap: .75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: .75rem;
+}
+.pictures li { scroll-snap-align: center; }
+.pictures img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+@media (min-width: 40rem) {
+  .pictures { grid-auto-columns: 1fr; }
+}
+@media (min-width: 60rem) {
+  header, main, footer { width: 56rem; }
+}
+
+.privacy { text-align: center; color: var(--secondary); }

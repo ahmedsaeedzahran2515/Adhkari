@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F7F3EB" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151C" media="(prefers-color-scheme: dark)">
+<title>تطبيق أذكاري</title>
+<meta name="description" content="مكان هادي لأذكارك: من غير إعلانات، وشغّال من غير نت.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="تطبيق أذكاري">
+<meta property="og:description" content="مكان هادي لأذكارك: من غير إعلانات، وشغّال من غير نت.">
+<!-- WhatsApp needs a full address here. Set it when the page goes online: docs/RELEASE.md. -->
+<meta property="og:image" content="https://ahmedsaeedzahran2515.github.io/adhkari/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-t="skip">روح للمحتوى</a>
+<header>
+  <button type="button" id="language" lang="en" dir="ltr">English</button>
+</header>
+<main id="main">
+  <section id="wird" class="card wird" hidden aria-labelledby="wird-title">
+    <h2 id="wird-title" data-t="wirdTitle">حد بعتلك ورد</h2>
+    <p data-t="wirdBody">افتحه في تطبيق أذكاري، أو انسخ الكود.</p>
+    <a id="open" class="button" data-t="open" href="#">افتحه في أذكاري</a>
+    <p id="android-only" class="quiet" data-t="androidOnly" hidden>علشان يتفتح في التطبيق، افتح الرابط ده من موبايل أندرويد.</p>
+    <button type="button" id="copy" class="button secondary" data-t="copy">انسخ الكود</button>
+    <p id="copied" class="quiet" role="status"></p>
+    <textarea id="code" dir="ltr" rows="3" readonly hidden aria-label="كود الورد" data-t-label="codeLabel"></textarea>
+    <p class="quiet" data-t="noApp">لسه ما عندكش التطبيق؟</p>
+    <div class="download"></div>
+  </section>
+  <p id="broken" class="card" data-t="broken" hidden>لينك الورد ده مش كامل. اطلب من اللي بعتهولك يبعته تاني.</p>
+
+  <section class="hero">
+    <img class="icon" src="assets/icon.svg" alt="" width="112" height="112">
+    <h1 data-t="name">تطبيق أذكاري</h1>
+    <p class="promise" data-t="promise">مكان هادي لأذكارك، من غير إعلانات، وشغّال من غير نت.</p>
+    <div class="download"><span class="button soon" data-t="soon">قريبًا على Google Play</span></div>
+    <div class="rule" aria-hidden="true"><i></i><b></b><i></i></div>
+  </section>
+
+  <section aria-labelledby="features-title">
+    <h2 id="features-title" data-t="featuresTitle">فيه إيه؟</h2>
+    <ul class="features">
+      <li data-t="f1">أذكار الصباح والمساء والنوم والاستيقاظ وبعد الصلاة، ومع كل ذكر مصدره.</li>
+      <li data-t="f2">مواقيت الصلاة واتجاه القبلة، محسوبين على موبايلك.</li>
+      <li data-t="f3">تذكيرات باختيارك، ووردك اللي بتجمعه بنفسك.</li>
+      <li data-t="f4">سبحة، ومساعدة على الحفظ، ووضع بخط كبير لكبار السن.</li>
+      <li data-t="f5">ابعت الذكر صورة أو نص لحد بتحبه.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="pictures-title">
+    <h2 id="pictures-title" data-t="picturesTitle">من جوه التطبيق</h2>
+    <ul class="pictures" tabindex="0" aria-labelledby="pictures-title">
+      <li><img src="assets/home.webp" width="540" height="960" loading="lazy" alt="الشاشة الرئيسية" data-t-alt="altHome"></li>
+      <li><img src="assets/session.webp" width="540" height="960" loading="lazy" alt="قراءة ذكر مع عداد" data-t-alt="altSession"></li>
+      <li><img src="assets/library.webp" width="540" height="960" loading="lazy" alt="مكتبة الأذكار" data-t-alt="altLibrary"></li>
+      <li><img src="assets/prayer.webp" width="540" height="960" loading="lazy" alt="مواقيت الصلاة" data-t-alt="altPrayer"></li>
+    </ul>
+  </section>
+
+  <p class="card privacy" data-t="privacy">التطبيق مش بيطلب إذن الإنترنت أصلًا: من غير حساب ولا تتبّع، وبياناتك بتفضل على موبايلك.</p>
+</main>
+<footer>
+  <p data-t="footer">الصفحة دي من غير كوكيز ولا تتبّع.</p>
+  <p><a href="assets/OFL-ibmplexsansarabic.txt" data-t="fontLicense">رخصة الخط</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+// The address of the app in the store. While it is empty the page says that it
+// is coming and has no download link. See docs/RELEASE.md.
+const STORE_URL = '';
+
+// The code of a wird sent by a friend comes after "#w=", so it never reaches a
+// server. Nothing but these characters is accepted.
+const WIRD = /^#w=([A-Za-z0-9_-]{1,6000})$/;
+
+const english = {
+  skip: 'Skip to the content',
+  name: 'Adhkari',
+  promise: 'A calm place for your adhkar, with no ads, and it works offline.',
+  soon: 'Coming soon to Google Play',
+  get: 'Get it on Google Play',
+  featuresTitle: 'What is in it',
+  f1: 'Morning, evening, sleep, waking and after-prayer adhkar, each with its source.',
+  f2: 'Prayer times and the qibla, worked out on your phone.',
+  f3: 'Reminders if you want them, and a wird that you put together.',
+  f4: 'A tasbih counter, help with memorizing and a large-text mode for older people.',
+  f5: 'Send a dhikr as a picture or as text to someone you love.',
+  picturesTitle: 'Inside the app',
+  altHome: 'The home screen',
+  altSession: 'Reading a dhikr with a counter',
+  altLibrary: 'The library of adhkar',
+  altPrayer: 'Prayer times',
+  privacy: 'The app does not even ask for internet access: no account, no tracking, and your data stays on your phone.',
+  footer: 'This page has no cookies and no tracking.',
+  fontLicense: 'Font license',
+  wirdTitle: 'Someone sent you a wird',
+  wirdBody: 'Open it in the Adhkari app, or copy its code.',
+  open: 'Open in Adhkari',
+  androidOnly: 'To open it in the app, open this link on an Android phone.',
+  copy: 'Copy the code',
+  copied: 'Copied',
+  copyFailed: 'Select the code below and copy it.',
+  codeLabel: 'The code of the wird',
+  noApp: 'Do not have the app yet?',
+  broken: 'This wird link is not complete. Ask whoever sent it to send it again.',
+};
+
+const $ = (selector) => document.querySelector(selector);
+const all = (selector) => document.querySelectorAll(selector);
+
+// The Arabic words are those of the page itself.
+const arabic = {
+  get: 'نزّله من Google Play',
+  copied: 'اتنسخ',
+  copyFailed: 'حدّد الكود اللي تحت وانسخه.',
+};
+for (const el of all('[data-t]')) arabic[el.dataset.t] = el.textContent;
+for (const el of all('[data-t-alt]')) arabic[el.dataset.tAlt] = el.alt;
+for (const el of all('[data-t-label]')) {
+  arabic[el.dataset.tLabel] = el.getAttribute('aria-label');
+}
+
+let language = 'ar';
+const t = (key) => (language === 'ar' ? arabic : english)[key];
+
+function showDownload() {
+  for (const box of all('.download')) {
+    const button = document.createElement(STORE_URL ? 'a' : 'span');
+    button.className = STORE_URL ? 'button' : 'button soon';
+    if (STORE_URL) button.href = STORE_URL;
+    button.textContent = t(STORE_URL ? 'get' : 'soon');
+    box.replaceChildren(button);
+  }
+}
+
+let code = null;
+
+function showWird() {
+  const match = WIRD.exec(location.hash);
+  code = match ? match[1] : null;
+  $('#wird').hidden = !code;
+  $('#broken').hidden = !!code || !location.hash.startsWith('#w=');
+  $('#copied').textContent = '';
+  $('#code').hidden = true;
+  if (!code) return;
+  const android = /Android/i.test(navigator.userAgent);
+  $('#open').hidden = !android;
+  $('#android-only').hidden = android;
+  // Only the checked characters go into the address, and nowhere as markup.
+  $('#open').href = `intent://wird/${code}#Intent;scheme=adhkari;package=app.adhkari.android;end`;
+  $('#code').value = code;
+}
+
+$('#copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(code);
+    $('#copied').textContent = t('copied');
+  } catch {
+    $('#code').hidden = false;
+    $('#code').select();
+    $('#copied').textContent = t('copyFailed');
+  }
+});
+
+$('#language').addEventListener('click', () => {
+  language = language === 'ar' ? 'en' : 'ar';
+  const root = document.documentElement;
+  root.lang = language;
+  root.dir = language === 'ar' ? 'rtl' : 'ltr';
+  const other = $('#language');
+  other.textContent = language === 'ar' ? 'English' : 'العربية';
+  other.lang = language === 'ar' ? 'en' : 'ar';
+  other.dir = language === 'ar' ? 'ltr' : 'rtl';
+  for (const el of all('[data-t]')) el.textContent = t(el.dataset.t);
+  for (const el of all('[data-t-alt]')) el.alt = t(el.dataset.tAlt);
+  for (const el of all('[data-t-label]')) el.setAttribute('aria-label', t(el.dataset.tLabel));
+  document.title = t('name');
+  $('#copied').textContent = '';
+  showDownload();
+});
+
+addEventListener('hashchange', showWird);
+showDownload();
+showWird();

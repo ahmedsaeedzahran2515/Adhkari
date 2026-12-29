@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+  <!-- Coordinates are those of the 108 dp adaptive icon, so the path data is the same as in
+       android/app/src/main/res/drawable/ic_launcher_foreground.xml.
+       The star is two squares (circumradius 29, line 2.72, gap 1) that pass over and under each other.
+       Inside is the signature of lib/app/horizon_arc.dart: an arc on a horizon with a disc of light. -->
+  <defs>
+    <linearGradient id="night" gradientUnits="userSpaceOnUse" x1="54" y1="18" x2="54" y2="90">
+      <stop offset="0" stop-color="#202832"/>
+      <stop offset="1" stop-color="#10151C"/>
+    </linearGradient>
+    <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="54" y1="25" x2="54" y2="83">
+      <stop offset="0" stop-color="#E9C58D"/>
+      <stop offset="1" stop-color="#D5AD70"/>
+    </linearGradient>
+  </defs>
+  <rect x="18" y="18" width="72" height="72" fill="url(#night)"/>
+  <path fill="url(#gold)" d="M74.51,50.77L74.51,74.51L63.91,74.51L66.63,71.79L71.79,71.79L71.79,48.05ZM57.23,74.51L33.49,74.51L33.49,63.91L36.21,66.63L36.21,71.79L59.95,71.79ZM33.49,57.23L33.49,33.49L44.09,33.49L41.37,36.21L36.21,36.21L36.21,59.95ZM50.77,33.49L74.51,33.49L74.51,44.09L71.79,41.37L71.79,36.21L48.05,36.21Z"/>
+  <path fill="url(#gold)" d="M70.79,66.21L54,83L46.51,75.51L50.35,75.51L54,79.15L70.79,62.37ZM41.79,70.79L25,54L32.49,46.51L32.49,50.35L28.85,54L45.63,70.79ZM37.21,41.79L54,25L61.49,32.49L57.65,32.49L54,28.85L37.21,45.63ZM66.21,37.21L83,54L75.51,61.49L75.51,57.65L79.15,54L62.37,37.21Z"/>
+  <path fill="none" stroke="url(#gold)" stroke-width="2" d="M41.2,60.4A12.8,12.8 0 0 1 59.27,48.73M65.67,55.13A12.8,12.8 0 0 1 66.8,60.4"/>
+  <path fill="none" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round" d="M37.6,60.4H70.4"/>
+  <path fill="url(#gold)" d="M59.65,51.35a3.4,3.4 0 1 0 6.8,0a3.4,3.4 0 1 0 -6.8,0Z"/>
+</svg>
