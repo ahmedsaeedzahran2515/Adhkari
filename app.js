@@ -8,7 +8,7 @@ const TRIAL_URL = 'Adhkari.apk';
 
 // The version of that file, shown beside the button. store/render_site.js copies
 // it here from pubspec.yaml, so that it is changed in one place.
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 
 // The code of a wird sent by a friend comes after "#w=", so it never reaches a
 // server. Nothing but these characters is accepted.
@@ -56,7 +56,7 @@ const english = {
   capLibrary: 'Library',
   capPrayer: 'Prayer times',
   privacyTitle: 'Your privacy',
-  privacy: 'Adhkar, prayer times and the qibla work without the internet. Only the library uses it, to fetch its content, with no account and no tracking. Your data stays on your phone. Finding your location for prayer times and the qibla is optional, stays on your phone and is not sent to anyone.',
+  privacy: 'No account, no ads and no tracking. The app only keeps anonymous totals: installs, daily opens and what was shared. Your data stays on your phone. Finding your location for prayer times and the qibla is optional, stays on your phone and is not sent to anyone.',
   sendTitle: 'Do you like the app?',
   sendBody: 'Send this page to someone you love, to download it from here.',
   send: 'Send the app to someone',
