@@ -8,7 +8,7 @@ const TRIAL_URL = 'Adhkari.apk';
 
 // The version of that file, shown beside the button. store/render_site.js copies
 // it here from pubspec.yaml, so that it is changed in one place.
-const VERSION = '1.10.0';
+const VERSION = '1.10.1';
 
 // The code of a wird sent by a friend comes after "#w=", so it never reaches a
 // server. Nothing but these characters is accepted.
